@@ -1,0 +1,111 @@
+.stMainBlockContainer {
+    max-width: 76rem;
+    padding-top: 3.25rem;
+}
+
+.kappa-hero {
+    color: #fbfbff;
+    background:
+        radial-gradient(ellipse at 94% 12%, #574db0 0%, transparent 56%),
+        repeating-linear-gradient(135deg, transparent 0 34px, #ffffff0a 35px 36px),
+        #202047;
+    padding: clamp(1.35rem, 4vw, 3.1rem);
+    border-radius: 1.2rem;
+    margin-bottom: .45rem;
+}
+
+.kappa-hero h1 {
+    color: inherit;
+    font-size: clamp(1.85rem, 4.2vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    max-width: 21ch;
+    padding: 0;
+}
+
+.kappa-hero p {
+    color: #e4e1fc;
+    max-width: 57ch;
+    margin: .95rem 0 0;
+    font-size: 1.04rem;
+}
+
+[data-testid="stMetric"],
+[data-testid="stVerticalBlockBorderWrapper"] > [style*="border"] {
+    background: #fff;
+    border-radius: .9rem;
+}
+
+.result-card {
+    border: 1px solid;
+    border-radius: .85rem;
+    padding: .95rem 1.15rem;
+}
+
+.result-card h3,
+.result-card p {
+    color: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+.result-card p {
+    font-size: .84rem;
+    margin-bottom: .35rem;
+}
+
+.result-card.clean {
+    background: #e3f6ec;
+    border-color: #a4d5bb;
+    color: #14563b;
+}
+
+.result-card.toxic {
+    background: #ffe9ed;
+    border-color: #ebadb9;
+    color: #8b2340;
+}
+
+.category-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.category-badges span {
+    border-radius: 2rem;
+    padding: .24rem .72rem;
+    background: #ebe8fc;
+    color: #3c2f85;
+    font-size: .87rem;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .stMainBlockContainer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {
+        flex-wrap: nowrap;
+        gap: .5rem;
+    }
+
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="stColumn"] {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    [data-testid="stMetric"] {
+        padding: .65rem;
+    }
+
+    [data-testid="stMetricLabel"] p {
+        white-space: normal;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.35rem;
+    }
+}

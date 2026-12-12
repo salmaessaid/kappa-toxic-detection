@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["event_id", "timestamp", "user_id", "source", "lang", "text"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "user_id": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "lang": {"const": "en"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 5000}
+  }
+}

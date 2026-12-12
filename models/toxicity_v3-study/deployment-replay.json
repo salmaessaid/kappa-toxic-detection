@@ -1,0 +1,38 @@
+{
+  "version": "v3",
+  "kafka_offsets_before": {
+    "0": [
+      0,
+      420
+    ]
+  },
+  "kafka_offsets_after": {
+    "0": [
+      0,
+      420
+    ]
+  },
+  "kafka_records_before": 420,
+  "kafka_records_after": 420,
+  "kafka_unique_ids": 420,
+  "kafka_records_missing_or_changed": 0,
+  "documents_before": 420,
+  "documents_after": 420,
+  "document_versions_before": {
+    "legacy": 420
+  },
+  "document_versions_after": {
+    "v3": 420
+  },
+  "documents_missing": [],
+  "old_documents_replayable": 420,
+  "old_documents_updated": 420,
+  "old_scores_changed": 420,
+  "old_labels_changed": 5,
+  "old_documents_outside_replay": 0,
+  "old_unreplayable_documents_changed": [],
+  "kafka_events_without_expected_version": [],
+  "duplicate_event_ids": [],
+  "documents_with_unmatched_id": [],
+  "passed": true
+}

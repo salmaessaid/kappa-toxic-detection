@@ -1,0 +1,112 @@
+name: kappa-toxic
+x-app: &app
+  build: {context: ., dockerfile: spark/Dockerfile}
+  image: kappa-toxic-app:1.0
+  volumes: ["./:/app"]
+
+services:
+  kafka:
+    image: apache/kafka:${KAFKA_VERSION}
+    hostname: kafka
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    healthcheck:
+      test: /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
+      interval: 10s
+      timeout: 10s
+      retries: 20
+
+  nifi:
+    image: apache/nifi:${NIFI_VERSION}
+    hostname: nifi
+    ports: ["127.0.0.1:8085:8080"]
+    environment:
+      NIFI_WEB_HTTP_PORT: 8080
+      NIFI_JVM_HEAP_INIT: 512m
+      NIFI_JVM_HEAP_MAX: 1g
+    healthcheck:
+      test: curl -fs http://nifi:8080/nifi-api/system-diagnostics
+      interval: 15s
+      timeout: 10s
+      retries: 40
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${ELASTIC_VERSION}
+    ports: ["127.0.0.1:9200:9200"]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms768m -Xmx768m
+    volumes: [es-data:/usr/share/elasticsearch/data]
+    healthcheck:
+      test: curl -fs http://localhost:9200/_cluster/health
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:${ELASTIC_VERSION}
+    ports: ["127.0.0.1:5601:5601"]
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      NODE_OPTIONS: --max-old-space-size=768
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+    healthcheck:
+      test: curl -fs http://localhost:5601/api/status
+      interval: 15s
+      timeout: 10s
+      retries: 30
+
+  spark-stream:
+    <<: *app
+    profiles: [stream]
+    command: python spark/stream.py
+    environment:
+      TOXICITY_MODEL_VERSION: ${TOXICITY_MODEL_VERSION:-v3}
+    restart: on-failure
+    volumes: ["./:/app", "checkpoints:/checkpoints"]
+    ports: ["127.0.0.1:4040:4040"]
+
+  tools:
+    <<: *app
+    profiles: [tools]
+    env_file: .env
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: streamlit_ui/Dockerfile
+    image: kappa-toxic-streamlit:1.0
+    ports: ["127.0.0.1:8501:8501"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      NIFI_URL: http://nifi:8080
+      SPARK_UI_URL: http://spark-stream:4040
+      KIBANA_INTERNAL_URL: http://kibana:5601
+      KIBANA_DASHBOARD_URL: http://localhost:5601/app/dashboards#/view/toxicity-dashboard
+      PREDICTION_TIMEOUT_SECONDS: ${PREDICTION_TIMEOUT_SECONDS:-90}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  kafka-data:
+  es-data:
+  checkpoints:

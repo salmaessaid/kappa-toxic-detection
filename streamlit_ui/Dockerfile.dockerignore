@@ -1,0 +1,9 @@
+**
+!streamlit_ui/
+!streamlit_ui/*.py
+!streamlit_ui/*.toml
+!streamlit_ui/*.css
+!streamlit_ui/requirements.txt
+!kafka/
+!kafka/producer.py
+!kafka/event.schema.json

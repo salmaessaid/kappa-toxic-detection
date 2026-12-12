@@ -1,0 +1,10 @@
+{
+  "settings": {"number_of_shards": 1, "number_of_replicas": 0},
+  "mappings": {"properties": {
+    "event_id": {"type": "keyword"}, "timestamp": {"type": "date"}, "processed_at": {"type": "date"},
+    "user_id": {"type": "keyword"}, "source": {"type": "keyword"}, "lang": {"type": "keyword"},
+    "text": {"type": "text"}, "is_toxic": {"type": "integer"}, "label": {"type": "keyword"},
+    "categories": {"type": "keyword"}, "toxicity_score": {"type": "float"},
+    "model_version": {"type": "keyword"}
+  }}
+}

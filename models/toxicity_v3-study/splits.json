@@ -1,0 +1,46 @@
+{
+  "historical": {
+    "train": 101865,
+    "validation": 25619,
+    "test": 32064
+  },
+  "v3": {
+    "test": 32064,
+    "train": 101146,
+    "validation": 25489
+  },
+  "overlap_before": {
+    "train/validation": {
+      "id": 0,
+      "legacy": 206,
+      "v3": 197
+    },
+    "train/test": {
+      "id": 0,
+      "legacy": 240,
+      "v3": 227
+    },
+    "validation/test": {
+      "id": 0,
+      "legacy": 95,
+      "v3": 91
+    }
+  },
+  "overlap_after": {
+    "train/validation": {
+      "id": 0,
+      "legacy": 0,
+      "v3": 0
+    },
+    "train/test": {
+      "id": 0,
+      "legacy": 0,
+      "v3": 0
+    },
+    "validation/test": {
+      "id": 0,
+      "legacy": 0,
+      "v3": 0
+    }
+  }
+}

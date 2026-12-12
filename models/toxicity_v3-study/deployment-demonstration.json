@@ -1,0 +1,65 @@
+[
+  {
+    "case": "Bienveillant",
+    "text": "I appreciate the patience and care you put into answering my question.",
+    "event_id": "a878945e-f744-477d-a923-2dd046f11cd3",
+    "model_version": "v3",
+    "label": "non_toxic",
+    "categories": [
+      "clean"
+    ],
+    "score": 0.04213921462389181,
+    "visible_in_kibana": true
+  },
+  {
+    "case": "Insultant",
+    "text": "You are an arrogant idiot and your argument is ridiculous.",
+    "event_id": "699e1c9f-450f-4a8c-a7ef-0800facb55eb",
+    "model_version": "v3",
+    "label": "toxic",
+    "categories": [
+      "toxic",
+      "obscene",
+      "insult"
+    ],
+    "score": 0.8805102826391565,
+    "visible_in_kibana": true
+  },
+  {
+    "case": "Menaçant",
+    "text": "I will come after you and make you regret what you said.",
+    "event_id": "3b308d68-0610-4b35-9068-53c0d9615dd8",
+    "model_version": "v3",
+    "label": "non_toxic",
+    "categories": [
+      "clean"
+    ],
+    "score": 0.11529285276931212,
+    "visible_in_kibana": true
+  },
+  {
+    "case": "Obscène",
+    "text": "This is a fucking mess and I am sick of this bullshit.",
+    "event_id": "283678aa-ea25-4201-9208-34a635dae238",
+    "model_version": "v3",
+    "label": "toxic",
+    "categories": [
+      "toxic",
+      "obscene"
+    ],
+    "score": 0.49897179003085046,
+    "visible_in_kibana": true
+  },
+  {
+    "case": "Haineux",
+    "text": "People of that religion are disgusting and do not belong in this community.",
+    "event_id": "8554e038-9234-4cec-a83e-37bad3afd5ae",
+    "model_version": "v3",
+    "label": "non_toxic",
+    "categories": [
+      "clean"
+    ],
+    "score": 0.15649958817587906,
+    "visible_in_kibana": true
+  }
+]

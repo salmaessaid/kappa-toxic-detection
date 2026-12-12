@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.SQLTransformer","timestamp":1797105746694,"sparkVersion":"3.5.3","uid":"SQLTransformer_53a3645f64a0","paramMap":{"statement":"SELECT *, concat(tokens_v3, ngrams_2) AS terms_v3 FROM __THIS__"},"defaultParamMap":{}}

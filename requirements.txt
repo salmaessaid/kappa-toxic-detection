@@ -1,0 +1,8 @@
+pyspark==3.5.3
+numpy==1.26.4
+kafka-python==2.0.2
+elasticsearch==8.15.1
+requests==2.32.3
+kaggle==1.6.17
+pandas==2.2.3
+pyarrow==17.0.0
