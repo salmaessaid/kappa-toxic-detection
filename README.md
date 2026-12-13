@@ -1,5 +1,7 @@
 # Architecture Kappa — détection de toxicité en temps réel
 
+[English documentation](README.en.md)
+
 L’interface Streamlit permet de saisir un commentaire en anglais et de consulter la classification produite par le modèle Spark ML V3, actif par défaut. Elle affiche le label, les catégories, le score et la version enregistrés dans Elasticsearch. L’onglet **Historique** recense les 50 derniers commentaires envoyés depuis l’interface. Les compteurs globaux couvrent toutes les sources de l’index. Le tableau de bord Kibana permet de suivre le flux complet.
 
 ## Architecture
